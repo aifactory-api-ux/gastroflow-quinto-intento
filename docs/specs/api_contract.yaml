@@ -1,0 +1,227 @@
+# API_CONTRACT.md
+
+## Menu Endpoints
+
+### GET /api/menu
+
+| Method | Path        | Auth Required | Request Body | Response Body      | Status Codes |
+|--------|------------|---------------|--------------|--------------------|--------------|
+| GET    | /api/menu  | No            | None         | `MenuResponse`     | 200          |
+
+#### Response Schema: MenuResponse
+
+```json
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "string",
+      "description": "string or null",
+      "order": 1
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "category_id": 1,
+      "name": "string",
+      "description": "string or null",
+      "price": 0.0,
+      "image_url": "string or null",
+      "available": true,
+      "order": 1
+    }
+  ]
+}
+```
+
+---
+
+### POST /api/categories
+
+| Method | Path             | Auth Required | Request Body           | Response Body    | Status Codes |
+|--------|------------------|---------------|------------------------|------------------|--------------|
+| POST   | /api/categories  | Yes           | `MenuCategoryCreate`   | `MenuCategory`   | 200          |
+
+#### Request Schema: MenuCategoryCreate
+
+```json
+{
+  "name": "string",
+  "description": "string or null (optional)",
+  "order": 1
+}
+```
+
+#### Response Schema: MenuCategory
+
+```json
+{
+  "id": 1,
+  "name": "string",
+  "description": "string or null",
+  "order": 1
+}
+```
+
+---
+
+### PATCH /api/categories/{category_id}
+
+| Method | Path                          | Auth Required | Request Body           | Response Body    | Status Codes |
+|--------|-------------------------------|---------------|------------------------|------------------|--------------|
+| PATCH  | /api/categories/{category_id} | Yes           | `MenuCategoryUpdate`   | `MenuCategory`   | 200          |
+
+#### Request Schema: MenuCategoryUpdate
+
+```json
+{
+  "name": "string (optional)",
+  "description": "string or null (optional)",
+  "order": 1
+}
+```
+
+#### Response Schema: MenuCategory
+
+```json
+{
+  "id": 1,
+  "name": "string",
+  "description": "string or null",
+  "order": 1
+}
+```
+
+---
+
+### DELETE /api/categories/{category_id}
+
+| Method | Path                          | Auth Required | Request Body | Response Body         | Status Codes |
+|--------|-------------------------------|---------------|--------------|-----------------------|--------------|
+| DELETE | /api/categories/{category_id} | Yes           | None         | `{ "success": true }` | 200          |
+
+---
+
+### POST /api/products
+
+| Method | Path           | Auth Required | Request Body           | Response Body    | Status Codes |
+|--------|----------------|---------------|------------------------|------------------|--------------|
+| POST   | /api/products  | Yes           | `MenuProductCreate`    | `MenuProduct`    | 200          |
+
+#### Request Schema: MenuProductCreate
+
+```json
+{
+  "category_id": 1,
+  "name": "string",
+  "description": "string or null (optional)",
+  "price": 0.0,
+  "available": true,
+  "order": 1
+}
+```
+
+#### Response Schema: MenuProduct
+
+```json
+{
+  "id": 1,
+  "category_id": 1,
+  "name": "string",
+  "description": "string or null",
+  "price": 0.0,
+  "image_url": "string or null",
+  "available": true,
+  "order": 1
+}
+```
+
+---
+
+### PATCH /api/products/{product_id}
+
+| Method | Path                        | Auth Required | Request Body           | Response Body    | Status Codes |
+|--------|-----------------------------|---------------|------------------------|------------------|--------------|
+| PATCH  | /api/products/{product_id}  | Yes           | `MenuProductUpdate`    | `MenuProduct`    | 200          |
+
+#### Request Schema: MenuProductUpdate
+
+```json
+{
+  "name": "string (optional)",
+  "description": "string or null (optional)",
+  "price": 0.0,
+  "available": true,
+  "order": 1
+}
+```
+
+#### Response Schema: MenuProduct
+
+```json
+{
+  "id": 1,
+  "category_id": 1,
+  "name": "string",
+  "description": "string or null",
+  "price": 0.0,
+  "image_url": "string or null",
+  "available": true,
+  "order": 1
+}
+```
+
+---
+
+### DELETE /api/products/{product_id}
+
+| Method | Path                        | Auth Required | Request Body | Response Body         | Status Codes |
+|--------|-----------------------------|---------------|--------------|-----------------------|--------------|
+| DELETE | /api/products/{product_id}  | Yes           | None         | `{ "success": true }` | 200          |
+
+---
+
+## Product Images Endpoints
+
+### POST /api/products/{product_id}/image
+
+| Method | Path                                 | Auth Required | Request Body                                 | Response Body                  | Status Codes |
+|--------|--------------------------------------|---------------|-----------------------------------------------|--------------------------------|--------------|
+| POST   | /api/products/{product_id}/image     | Yes           | `multipart/form-data` with file field `image` | `{ "image_url": "string" }`    | 200          |
+
+---
+
+### DELETE /api/products/{product_id}/image
+
+| Method | Path                                 | Auth Required | Request Body | Response Body         | Status Codes |
+|--------|--------------------------------------|---------------|--------------|-----------------------|--------------|
+| DELETE | /api/products/{product_id}/image     | Yes           | None         | `{ "success": true }` | 200          |
+
+---
+
+## Auth Endpoints
+
+### POST /api/auth/login
+
+| Method | Path              | Auth Required | Request Body     | Response Body     | Status Codes |
+|--------|-------------------|---------------|------------------|-------------------|--------------|
+| POST   | /api/auth/login   | No            | `AuthRequest`    | `AuthResponse`    | 200          |
+
+#### Request Schema: AuthRequest
+
+```json
+{
+  "username": "string",
+  "password": "string"
+}
+```
+
+#### Response Schema: AuthResponse
+
+```json
+{
+  "access_token": "string",
+  "token_type": "string"
+}
+```
